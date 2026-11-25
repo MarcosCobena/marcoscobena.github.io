@@ -1,20 +1,18 @@
-Hello! My full name is Marcos Cobeña Morián.
+Hello! My full name is Marcos [Cobeña](https://joseantoniocobena.com) Morián.
 
-I build [software](/?i=portfolio) at [Plain Concepts](/?i=plain-concepts) for solving problems [to people](/?i=conferences). I do my best to make it long-lasting.
+I build [software](/?i=portfolio) at [Plain Concepts](/?i=plain-concepts) for solving problems [to people](/?i=conferences).
+I do my best to make it long-lasting.
+From time to time, my friend Juanma Laó and I try to keep [our podcast](https://www.ivoox.com/podcast-aporreando-teclados_sq_f11142253_1.html) alive.
 
-**Latest posts** ([RSS](feed.rss))
+You can subscribe through [RSS](feed.rss).
+
+# Latest posts
 
 <div id="posts-latest"></div>
 
-**Pages**
-[Conferences](/?i=conferences)
-[Podcast: Aporreando teclados](https://www.ivoox.com/podcast-aporreando-teclados_sq_f11142253_1.html)
-[Portfolio](/?i=portfolio)
+# Contact
 
-**Contact**
-[E-mail](mailto:MarcosCobena@outlook.com)
-[GitHub](https://github.com/MarcosCobena)
-[LinkedIn](https://www.linkedin.com/in/MarcosCobena)
-[Mastodon](https://mastodon.social/@MarcosCobena)
-
-*[<div class="right">The world just makes sense forward...</div>](https://joseantoniocobena.com)*
+[E-mail](mailto:MarcosCobena@outlook.com),
+[GitHub](https://github.com/MarcosCobena),
+[LinkedIn](https://www.linkedin.com/in/MarcosCobena) or
+[Mastodon](https://mastodon.social/@MarcosCobena).

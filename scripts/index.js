@@ -286,7 +286,7 @@ function renderListItems(itemsPerYearMap, isMoreRequested, length) {
 
     for (const [year, itemsPerMonthMap] of itemsPerYearMap) {
         if (!isMoreRequested) {
-            html += `<em>${year}</em><br />`;
+            html += `<h2>${year}</h2>`;
             html += '<ul>';
         }
 
@@ -294,7 +294,7 @@ function renderListItems(itemsPerYearMap, isMoreRequested, length) {
             for (const item of itemsArray) {
                 const listItemHtml = '<li>'
                     + `<a href="${queryUrlSeparator}${item.filename}">${item.title}</a>`
-                    + ` ${item.date.toLocaleDateString()}`
+                    + (isMoreRequested ? '' : ` ${item.date.toLocaleDateString()}`)
                     + '</li>';
                 html += listItemHtml;
                 count++;
