@@ -18,6 +18,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - run: dotnet run --project ./RSS/RSS.csproj
+      - name: Preserve legacy RSS subscriptions temporarily
+        run: cp feed.xml feed.rss
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact

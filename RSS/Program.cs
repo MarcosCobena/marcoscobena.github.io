@@ -18,7 +18,7 @@ namespace RSS
         const int AmountOfItemsForRss = 10;
         const string DateParseFormat = "d/M/yyyy";
         const string Email = "marcoscobena@outlook.com";
-        const string FeedPath = "feed.rss";
+        const string FeedPath = "feed.xml";
         const string FeedTitle = "Marcos' Blog";
         const string FullName = "Marcos Cobeña Morián";
         const string ItemFilenamePathFormat = "items/{0}.md";

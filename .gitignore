@@ -4,6 +4,7 @@
 *.user
 *.userprefs
 feed.rss
+feed.xml
 
 .mfractor/
 .vs/

@@ -4,7 +4,7 @@ I build [software](/?i=portfolio) at [Plain Concepts](/?i=plain-concepts) for so
 I do my best to make it long-lasting.
 From time to time, my friend Juanma Laó and I try to keep [our podcast](https://www.ivoox.com/podcast-aporreando-teclados_sq_f11142253_1.html) alive.
 
-You can subscribe through [RSS](feed.rss).
+You can subscribe through [RSS](feed.xml).
 
 # Latest posts
 

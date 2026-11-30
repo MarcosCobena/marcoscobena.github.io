@@ -22,8 +22,8 @@ Let me try collecting everything currently supported:
 - blog archive view by
     - years and months
     - tags
-- RSS generation: this is the only piece written in C#, simply call `dotnet run --project .\RSS\RSS.csproj` at root and it will output feed.rss ready to publish
-    - Since March 8th, 2024, there is a custom workflow which automates this while deploying the web site, so there is no need to track feed.rss in the repository anymore
+- RSS generation: this is the only piece written in C#, simply call `dotnet run --project .\RSS\RSS.csproj` at root and it will output feed.xml ready to publish
+    - The deployment workflow generates feed.xml and temporarily publishes an identical feed.rss for existing subscriptions; neither file needs to be tracked in the repository
 - URL redirections
 
 These features are supported as well but I am not using them nowadays (however, you can navigate the repo back in time and you will find some examples):
