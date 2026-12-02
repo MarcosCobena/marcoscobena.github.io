@@ -9,7 +9,6 @@
   const ASSEMBLY = "Evergine.Playground.Web";
   const CANVAS_ID = "evergine-canvas";
   const RUN_DELAY_MS = 600;
-  const STORAGE_KEY = "evergine-playground-code";
   const MONACO_BASE = "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min";
 
   const EXAMPLES = [
@@ -29,6 +28,7 @@
   let editor = null;
   let engineRunning = false;
   let runTimer = null;
+  let currentExample = null;
 
   // The engine's frame loop helper in evergine.js keeps its callback here.
   window.App = window.App || {};
@@ -97,7 +97,7 @@
   }
 
   // ---------------------------------------------------------------------------------------------------------
-  // Code: examples, storage and sharing
+  // Code: examples and sharing
   // ---------------------------------------------------------------------------------------------------------
 
   function encode(code) {
@@ -120,28 +120,29 @@
     }
   }
 
-  function savedCode() {
-    try {
-      return localStorage.getItem(STORAGE_KEY);
-    } catch (error) {
-      return null;
-    }
-  }
-
-  function saveCode(code) {
-    try {
-      localStorage.setItem(STORAGE_KEY, code);
-    } catch (error) {
-      // Storage is a convenience: private windows may refuse it.
-    }
-  }
-
   async function loadExample(file) {
     const response = await fetch(`playground/examples/${file}`);
     return response.text();
   }
 
+  // Shows the example the code comes from while it is unchanged, and "Custom code" otherwise, so that choosing
+  // any example in the list, the one being edited included, always loads it.
+  function syncExampleSelection() {
+    examplesSelect.value = currentExample && getCode() === currentExample.code ? currentExample.file : "";
+  }
+
+  async function useExample(file) {
+    const code = await loadExample(file);
+    currentExample = { file, code };
+    return code;
+  }
+
   function populateExamples() {
+    const custom = document.createElement("option");
+    custom.value = "";
+    custom.textContent = "Custom code";
+    custom.hidden = true;
+    examplesSelect.appendChild(custom);
     for (const example of EXAMPLES) {
       const option = document.createElement("option");
       option.value = example.file;
@@ -149,7 +150,8 @@
       examplesSelect.appendChild(option);
     }
     examplesSelect.addEventListener("change", async () => {
-      setCode(await loadExample(examplesSelect.value));
+      setCode(await useExample(examplesSelect.value));
+      syncExampleSelection();
       runNow();
     });
   }
@@ -184,7 +186,7 @@
   }
 
   function codeChanged() {
-    saveCode(getCode());
+    syncExampleSelection();
     if (!autoRun.checked) {
       return;
     }
@@ -342,12 +344,19 @@
   canvas.addEventListener("keydown", (event) => swallowed.has(event.code) && event.preventDefault());
   canvas.addEventListener("mousedown", () => canvas.focus());
 
+  // Nothing is kept between visits: the page always opens on the first example, unless a shared link brings
+  // its own code.
+  async function initialCode() {
+    return codeFromLink() || useExample(EXAMPLES[0].file);
+  }
+
   async function boot() {
     populateExamples();
     setupSplitter();
 
-    const initial = codeFromLink() || savedCode() || await loadExample(EXAMPLES[0].file);
+    const initial = await initialCode();
     createFallbackEditor(initial);
+    syncExampleSelection();
 
     if (typeof isWebGL2Supported === "function" && !isWebGL2Supported()) {
       setStatus("This browser does not support WebGL 2.", "bad");
