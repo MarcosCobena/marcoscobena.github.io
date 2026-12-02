@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evergine Playground</title>
+    <link rel="stylesheet" href="playground/playground.css" />
+    <script type="text/javascript" src="evergine.js"></script>
+</head>
+<body>
+    <header>
+        <div class="brand">Evergine <span>Playground</span></div>
+        <label class="field">
+            Example
+            <select id="examples"></select>
+        </label>
+        <button id="run" title="Run (Ctrl+S)">Run</button>
+        <label class="field check"><input type="checkbox" id="auto" checked /> Run as I type</label>
+        <button id="share" title="Copy a link that opens this code">Share</button>
+        <div id="status" class="status">Starting…</div>
+    </header>
+
+    <main>
+        <section id="viewport">
+            <div id="stage">
+                <canvas id="evergine-canvas" oncontextmenu="return false;" tabindex="1"></canvas>
+                <div id="credits">Made with ❤️ for my friends at Plain Concepts Research —Marcos Cobeña Morián</div>
+            </div>
+            <div id="console" aria-live="polite"></div>
+        </section>
+        <div id="splitter" title="Drag to resize"></div>
+        <section id="editor-pane">
+            <div id="editor"></div>
+        </section>
+    </main>
+
+    <script src="_framework/blazor.webassembly.js" autostart="false"></script>
+    <script src="assets.js"></script>
+    <script src="playground/evergine-api.js"></script>
+    <script src="playground/playground.js"></script>
+
+    <noscript>
+        <p>This application requires JavaScript and WebAssembly to be enabled.</p>
+    </noscript>
+</body>
+</html>
