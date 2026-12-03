@@ -1,5 +1,3 @@
-// Copyright © Plain Concepts S.L.U. All rights reserved. Use is subject to license terms.
-//
 // The JavaScript face of Evergine. Every engine object a script touches is a Proxy over a handle held by the
 // C# side (ScriptHost); reading a property, writing one or calling a method becomes one synchronous call into
 // .NET. Nothing here knows about any particular component: the members of a type are asked for once

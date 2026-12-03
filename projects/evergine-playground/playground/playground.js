@@ -1,5 +1,3 @@
-// Copyright © Plain Concepts S.L.U. All rights reserved. Use is subject to license terms.
-//
 // The playground page: starts the engine on the left, the editor on the right, and runs the script again
 // every time it changes.
 
